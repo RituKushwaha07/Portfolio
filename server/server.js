@@ -14,7 +14,7 @@ const app = express();
 // ============ CORS ============
 const allowedOrigins = [
   "http://localhost:5173",
-    "http://localhost:5174",  
+  "http://localhost:5174",
   "http://localhost:3000",
   process.env.CLIENT_ORIGIN,
 ].filter(Boolean);
@@ -22,13 +22,21 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: function (origin, callback) {
+      // Postman / mobile apps / server-to-server (no origin)
       if (!origin) return callback(null, true);
+
+      // Explicit whitelist (localhost + CLIENT_ORIGIN env var)
       if (allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        console.warn(`⚠️ CORS blocked: ${origin}`);
-        callback(new Error("Not allowed by CORS"));
+        return callback(null, true);
       }
+
+      // ✅ Vercel preview + production URLs automatically allow
+      if (origin.endsWith(".vercel.app")) {
+        return callback(null, true);
+      }
+
+      console.warn(`⚠️ CORS blocked: ${origin}`);
+      callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
   })
