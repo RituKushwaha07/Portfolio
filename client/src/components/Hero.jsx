@@ -30,6 +30,7 @@ export default function Hero() {
             >
               GitHub ↗
             </a>
+            
             <a
               href="https://www.linkedin.com/in/ritu-kushwaha-981169302/"
               target="_blank"
@@ -40,57 +41,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="code-card">
-          <div className="code-card-head">
-            <span style={{ background: "#e0605a" }} />
-            <span style={{ background: "#e0b95a" }} />
-            <span style={{ background: "#5ec26a" }} />
-            <span className="filename">developer.json</span>
+        <div className="hero-photo-wrap">
+          <div className="hero-photo-frame">
+            <img src="/profile.jpg" alt="Ritu Kushwaha" />
           </div>
-          <pre>
-            <code>
-              <span className="tok-punc">{"{"}</span>
-              {"\n  "}
-              <span className="tok-key">"name"</span>
-              <span className="tok-punc">: </span>
-              <span className="tok-str">"Ritu Kushwaha"</span>
-              <span className="tok-punc">,</span>
-              {"\n  "}
-              <span className="tok-key">"role"</span>
-              <span className="tok-punc">: </span>
-              <span className="tok-str">"Full Stack Developer"</span>
-              <span className="tok-punc">,</span>
-              {"\n  "}
-              <span className="tok-key">"company"</span>
-              <span className="tok-punc">: </span>
-              <span className="tok-str">"Arigen Technology"</span>
-              <span className="tok-punc">,</span>
-              {"\n  "}
-              <span className="tok-key">"education"</span>
-              <span className="tok-punc">: </span>
-              <span className="tok-str">"BCA, Glocal University"</span>
-              <span className="tok-punc">,</span>
-              {"\n  "}
-              <span className="tok-key">"stack"</span>
-              <span className="tok-punc">: [</span>
-              <span className="tok-str">"Java"</span>
-              <span className="tok-punc">, </span>
-              <span className="tok-str">"Spring Boot"</span>
-              <span className="tok-punc">, </span>
-              <span className="tok-str">"React"</span>
-              <span className="tok-punc">, </span>
-              <span className="tok-str">"Node"</span>
-              <span className="tok-punc">, </span>
-              <span className="tok-str">"MongoDB"</span>
-              <span className="tok-punc">],</span>
-              {"\n  "}
-              <span className="tok-key">"openTo"</span>
-              <span className="tok-punc">: </span>
-              <span className="tok-str">"new opportunities"</span>
-              {"\n"}
-              <span className="tok-punc">{"}"}</span>
-            </code>
-          </pre>
         </div>
       </div>
     </section>
