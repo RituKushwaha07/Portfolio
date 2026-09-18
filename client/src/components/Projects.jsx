@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 
+// ✅ API_URL — same as Contact.jsx
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 export default function Projects() {
   const [projects, setProjects] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ok | error | empty
 
   useEffect(() => {
-    fetch("/api/projects")
+    fetch(`${API_URL}/api/projects`)   // ✅ API_URL use karo
       .then((res) => {
         if (!res.ok) throw new Error("Request failed");
         return res.json();
@@ -14,7 +17,10 @@ export default function Projects() {
         setProjects(data);
         setStatus(data.length ? "ok" : "empty");
       })
-      .catch(() => setStatus("error"));
+      .catch((err) => {
+        console.error("Projects fetch failed:", err);
+        setStatus("error");
+      });
   }, []);
 
   return (
@@ -31,15 +37,13 @@ export default function Projects() {
 
         {status === "error" && (
           <div className="project-state">
-            Couldn't reach the API at /api/projects. Make sure the backend
-            server is running and MongoDB is connected — see the README.
+            Couldn't reach the API. Make sure the backend is running.
           </div>
         )}
 
         {status === "empty" && (
           <div className="project-state">
-            No projects yet. Run <code>npm run seed</code> in /server, or add
-            projects via the API.
+            No projects yet. Run <code>npm run seed</code> in /server.
           </div>
         )}
 

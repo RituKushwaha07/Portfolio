@@ -1,17 +1,36 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
+
 import Project from "./models/Project.js";
 
-dotenv.config();
+// ✅ Explicit .env path — chahe kahin se chalao, .env load hoga
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+dotenv.config({ path: join(__dirname, ".env") });
 
-const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/portfolio";
+// ✅ .env se URI, warna default local
+const MONGO_URI = "mongodb+srv://Ritu:Ritu859525@cluster0.opjvb9s.mongodb.net/Portfolio?retryWrites=true&w=majority&appName=Cluster0";
+
+// 🔍 Debug — confirm karne ke liye ki kaunsi URI use ho rahi hai
+console.log("🔍 Using MONGO_URI:", MONGO_URI.replace(/:\/\/.*@/, "://***@"));
 
 const sampleProjects = [
   {
     title: "HRMS — Human Resource Management System",
     description:
       "Web application for employee records, attendance, payroll, and leave management. Built modules for employee management, attendance, payroll processing, and leave management, with a responsive React.js frontend and Java/Spring Boot backend via REST APIs.",
-    tech: ["React.js", "HTML", "CSS", "Bootstrap", "JavaScript", "Java", "Spring Boot","PostgreSQL"],
+    tech: [
+      "React.js",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "JavaScript",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+    ],
     githubUrl: "https://github.com/RituKushwaha07",
     liveUrl: "",
     featured: true,
@@ -21,7 +40,16 @@ const sampleProjects = [
     title: "E-Commerce Web Application",
     description:
       "Full-stack web application for online shopping with authentication and cart management. Built user and admin sections with authentication, product search, filtering, and product management, plus shopping cart and quantity handling via Axios. Deployed on Vercel with MongoDB for data storage.",
-    tech: ["React.js", "HTML", "CSS", "Bootstrap", "JavaScript", "Node.js", "Express.js", "MongoDB"],
+    tech: [
+      "React.js",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+    ],
     githubUrl: "https://github.com/RituKushwaha07",
     liveUrl: "https://e-commerce-frontend-orcin-one.vercel.app/",
     featured: true,
@@ -31,19 +59,22 @@ const sampleProjects = [
 
 async function seed() {
   try {
+    console.log("⏳ Connecting to MongoDB...");
     await mongoose.connect(MONGO_URI);
-    console.log("Connected to MongoDB for seeding...");
+    console.log("✅ Connected to MongoDB for seeding...");
+    console.log(`📦 Database: ${mongoose.connection.name}`);
 
     await Project.deleteMany({});
-    console.log("Cleared existing projects.");
+    console.log("🗑️  Cleared existing projects.");
 
-    await Project.insertMany(sampleProjects);
-    console.log(`Inserted ${sampleProjects.length} sample projects.`);
+    const inserted = await Project.insertMany(sampleProjects);
+    console.log(`✅ Inserted ${inserted.length} sample projects.`);
 
     await mongoose.disconnect();
-    console.log("Done. Disconnected.");
+    console.log("🔌 Done. Disconnected.");
+    process.exit(0);
   } catch (err) {
-    console.error("Seeding error:", err.message);
+    console.error("❌ Seeding error:", err.message);
     process.exit(1);
   }
 }
