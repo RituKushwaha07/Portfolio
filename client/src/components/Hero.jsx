@@ -30,7 +30,6 @@ export default function Hero() {
             >
               GitHub ↗
             </a>
-            
             <a
               href="https://www.linkedin.com/in/ritu-kushwaha-981169302/"
               target="_blank"
