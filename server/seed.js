@@ -55,6 +55,25 @@ const sampleProjects = [
     featured: true,
     order: 2,
   },
+  {
+    title: "Multi-Restaurant Table Booking",
+    description:
+      "Multi-restaurant table booking platform where users can register, browse restaurants, choose a date and time slot, pay online, and receive an email confirmation, with a booking history section. Includes an owner dashboard and an admin panel to manage restaurants, tables, and reservations. Deployed on Vercel.",
+    tech: [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "Bootstrap",
+      "Git",
+      "GitHub",
+      "Vercel",
+    ],
+    githubUrl: "https://github.com/RituKushwaha07",
+    liveUrl: "https://multi-restaurant-table-booking-s781.vercel.app/",
+    featured: true,
+    order: 3,
+  },
 ];
 
 async function seed() {
