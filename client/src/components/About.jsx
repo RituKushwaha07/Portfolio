@@ -5,30 +5,21 @@ export default function About() {
         <div className="eyebrow-mono">
           <span className="idx">01</span> about
         </div>
-        <h2 className="section-title">A developer who likes finishing what she starts</h2>
+        <h2 className="section-title">I like building things end to end</h2>
 
         <div className="about-grid">
           <div className="about-body">
             <p>
-              I'm a Full Stack Developer at Arigen Technology, working across
-              the Java full-stack and React.js — from requirement analysis
-              and application design through development, debugging,
-              testing, and deployment. Before that, I completed an IT
-              internship at Accredit Technologies, where I got hands-on with
-              both frontend and backend development.
+              I enjoy taking a feature from its first idea to a working
+              interface. Building with both Java and React has taught me how
+              much better an application feels when its frontend and API are
+              made to work together.
             </p>
             <p>
-              I'm pursuing a Bachelor of Computer Applications at Glocal
-              University, and I build full-stack projects end to end —
-              designing the data model, writing the API, and building the
-              interface on top of it — using Java, Spring Boot, React.js,
-              Node.js, Express.js, MySQL, and MongoDB.
-            </p>
-            <p>
-              I like the parts of development other people skip: naming
-              things clearly, handling the edge case, writing an error
-              message that actually helps. That's the standard I hold my own
-              code to.
+              My internship and full-stack projects have given me hands-on
+              experience across UI, REST APIs, and databases. I especially
+              enjoy making complex workflows feel clear and straightforward
+              to use.
             </p>
           </div>
 
@@ -36,7 +27,7 @@ export default function About() {
             <div className="stat-row">
               <span className="stat-num">FS</span>
               <span className="stat-label">
-                Full Stack Developer at Arigen Technology
+                Previously, Full Stack Developer at Arigen Technology
               </span>
             </div>
             <div className="stat-row">
